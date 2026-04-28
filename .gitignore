@@ -1,0 +1,22 @@
+# Pasta de dependências do Laravel
+backend/vendor/
+backend/.env
+backend/storage/*.key
+backend/public/storage
+backend/public/hot
+
+# Pasta de dependências do Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Arquivos de sistema e IDEs
+.DS_Store
+.vscode/
+.idea/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker logs
+.docker/

@@ -1,0 +1,102 @@
+<div class="container mt-4 mb-5">
+  <div class="card shadow border-0">
+    <div class="card-header bg-primary text-white py-3">
+      <h3 class="mb-0 fs-4">
+        <i class="bi bi-person-plus-fill me-2"></i>
+        {{ editMode ? 'Editar Cliente' : 'Novo Cliente' }}
+      </h3>
+    </div>
+    
+    <div class="card-body p-4">
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 text-muted">Carregando dados do cliente...</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" *ngIf="!loading">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">Nome Completo</label>
+            <input type="text" class="form-control" formControlName="nome" 
+                   [class.is-invalid]="form.get('nome')?.invalid && form.get('nome')?.touched">
+            <div class="invalid-feedback">O nome é obrigatório.</div>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label class="form-label fw-bold">CPF/CNPJ</label>
+            <input type="text" class="form-control" formControlName="documento"
+                   [class.is-invalid]="form.get('documento')?.invalid && form.get('documento')?.touched">
+            <div class="invalid-feedback">Documento obrigatório.</div>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label class="form-label fw-bold">E-mail</label>
+            <input type="email" class="form-control" formControlName="email"
+                   [class.is-invalid]="form.get('email')?.invalid && form.get('email')?.touched">
+            <div class="invalid-feedback">E-mail inválido.</div>
+          </div>
+        </div>
+
+        <hr class="my-4 text-muted">
+
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <label class="form-label fw-bold text-primary">CEP</label>
+            <div class="input-group">
+              <input type="text" class="form-control" formControlName="cep" 
+                     (blur)="onCepBlur()" maxlength="8" placeholder="Ex: 69000000"
+                     [class.is-invalid]="form.get('cep')?.invalid && form.get('cep')?.touched">
+              <span class="input-group-text bg-white" *ngIf="loadingCep">
+                <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+              </span>
+              <div class="invalid-feedback">CEP deve ter 8 números.</div>
+            </div>
+            <small class="text-muted" *ngIf="loadingCep">Consultando BrasilAPI...</small>
+          </div>
+
+          <div class="col-md-5 mb-3">
+            <label class="form-label fw-bold">Logradouro</label>
+            <input type="text" class="form-control bg-light" formControlName="logradouro" readonly>
+          </div>
+
+          <div class="col-md-2 mb-3">
+            <label class="form-label fw-bold">Número</label>
+            <input type="text" class="form-control" formControlName="numero">
+          </div>
+
+          <div class="col-md-2 mb-3">
+            <label class="form-label fw-bold">Comp.</label>
+            <input type="text" class="form-control" formControlName="complemento">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-5 mb-3">
+            <label class="form-label fw-bold">Bairro</label>
+            <input type="text" class="form-control bg-light" formControlName="bairro" readonly>
+          </div>
+
+          <div class="col-md-5 mb-3">
+            <label class="form-label fw-bold">Cidade</label>
+            <input type="text" class="form-control bg-light" formControlName="cidade" readonly>
+          </div>
+
+          <div class="col-md-2 mb-3">
+          <label class="form-label fw-bold">UF</label>
+          <input type="text" class="form-control bg-light" formControlName="uf" readonly>
+        </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <a routerLink="/clientes" class="btn btn-outline-secondary px-4">
+            Cancelar
+          </a>
+          <button type="submit" class="btn btn-success px-5" [disabled]="form.invalid || saving">
+            <span *ngIf="saving" class="spinner-border spinner-border-sm me-2"></span>
+            {{ saving ? 'Salvando...' : 'Salvar Cliente' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
